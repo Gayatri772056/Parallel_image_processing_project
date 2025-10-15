@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Processed Images</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; text-align: center; padding: 20px; }
+        .metrics { background: white; padding: 20px; display: inline-block; border-radius: 10px; margin-bottom: 20px; }
+        .image-pair { display: inline-block; margin: 15px; background: white; padding: 10px; border-radius: 10px; }
+        img { width: 256px; height: 256px; border-radius: 8px; margin: 5px; border: 2px solid #ddd; }
+        h3 { margin: 5px 0; }
+        a { display: block; margin-top: 20px; text-decoration: none; color: #007BFF; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <h2>Processed Images</h2>
+    <div class="metrics">
+        <p><b>Images Processed:</b> {{ metrics.count }}</p>
+        <p><b>Execution Time:</b> {{ metrics.time }} sec</p>
+        <p><b>CPU Usage:</b> {{ metrics.cpu }}%</p>
+        <p><b>Cores Used:</b> {{ metrics.cores }}</p>
+    </div>
+
+    <div>
+        {% for img in images %}
+        <div class="image-pair">
+            <h3>Original</h3>
+            <img src="{{ img.original }}" alt="Original Image">
+            <h3>Processed</h3>
+            <img src="{{ img.processed }}" alt="Processed Image">
+        </div>
+        {% endfor %}
+    </div>
+
+    <a href="/">← Back to Upload</a>
+</body>
+</html>

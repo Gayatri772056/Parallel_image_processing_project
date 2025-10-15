@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Parallel Image Processing</title>
+    <style>
+        body { font-family: Arial; background: #f4f4f4; text-align: center; padding: 50px; }
+        .upload-box { background: white; padding: 30px; border-radius: 10px; display: inline-block; }
+        input[type=file] { margin: 15px 0; }
+        button { background: #007BFF; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #0056b3; }
+    </style>
+</head>
+<body>
+    <h2>Parallel Image Processing Framework</h2>
+    <div class="upload-box">
+        <form action="/upload" method="post" enctype="multipart/form-data">
+            <input type="file" name="images" multiple required>
+            <br>
+            <button type="submit">Upload & Process</button>
+        </form>
+    </div>
+</body>
+</html>
